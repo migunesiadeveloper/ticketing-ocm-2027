@@ -1,0 +1,147 @@
+/* OCM 2027 programme page – loaded after style.css, reuses its tokens. */
+
+.prog { padding: 40px 0 72px; }
+.prog .reg-head { margin-bottom: 18px; }
+.prog-meta { margin: 10px 0 0; font-size: 15px; font-weight: 500; color: var(--steel); }
+.prog-meta span { font-weight: 400; font-style: italic; }
+.prog-note { margin: 18px 0 0; color: var(--steel); font-style: italic; }
+
+/* society colour per element: .s-iossa etc. set --soc */
+.s-iossa { --soc: var(--iossa); }
+.s-iots { --soc: var(--iots); }
+.s-iopis { --soc: var(--iopis); }
+.s-iombs { --soc: var(--iombs); }
+
+/* ---------- sticky day bar ---------- */
+.prog-bar {
+  position: sticky; top: 0; z-index: 5;
+  padding: 10px 0;
+  background: rgba(246, 249, 250, .92);
+  backdrop-filter: saturate(1.2) blur(8px);
+  -webkit-backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid var(--mist-2);
+}
+.day-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.day-tab {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  padding: 10px 16px; border: 0; border-radius: 12px; text-align: left;
+  background: #fff; color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--mist-3);
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.day-tab:hover { box-shadow: inset 0 0 0 1.5px var(--teal-600); }
+.day-tab[aria-pressed="true"] { background: var(--teal-700); color: #fff; box-shadow: 0 8px 20px -12px rgba(46, 107, 104, .8); }
+.day-date { font-weight: 600; font-size: 16px; }
+.day-date abbr { text-decoration: none; }
+.day-label { font-size: 13px; opacity: .85; }
+
+.sec-title { margin: 34px 0 14px; font-size: 22px; font-weight: 600; color: var(--teal-900); }
+
+/* ---------- day overview (General timeline sheet) ---------- */
+.ov-list { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: var(--radius); box-shadow: 0 1px 0 var(--mist-2), 0 12px 30px -24px rgba(20, 38, 37, .55); overflow: hidden; }
+.ov { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--mist-2); }
+.ov:first-child { border-top: 0; }
+.ov .time { font-weight: 600; color: var(--teal-700); font-variant-numeric: tabular-nums; }
+.ov-title { margin: 0; font-weight: 600; color: var(--ink); }
+.ov.k-event .ov-title { color: var(--maroon); }
+.ov-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ov-note { font-size: 14px; color: var(--steel); font-style: italic; }
+
+.chip {
+  display: inline-block; padding: 1px 10px; border-radius: 999px;
+  background: var(--mist-1); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .02em; vertical-align: middle;
+}
+.chip[class*="s-"] { background: color-mix(in srgb, var(--soc) 12%, #fff); color: var(--soc); }
+
+/* ---------- society tabs ---------- */
+.soc-tabs {
+  position: sticky; top: var(--bar-h, 0px); z-index: 4;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 0 calc(var(--gutter) * -1); padding: 10px var(--gutter);
+  background: rgba(246, 249, 250, .92);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.soc-tab {
+  border: 0; border-radius: 999px; padding: 7px 20px;
+  font-weight: 700; font-size: 15px; letter-spacing: .04em;
+  background: #fff; color: var(--soc);
+  box-shadow: inset 0 0 0 1.5px var(--soc);
+  transition: background .2s, color .2s;
+}
+.soc-tab:hover { background: color-mix(in srgb, var(--soc) 8%, #fff); }
+.soc-tab[aria-pressed="true"] { background: var(--soc); color: #fff; }
+
+.track-head { margin: 10px 0 18px; padding-left: 16px; border-left: 4px solid var(--soc); }
+.track-name { margin: 0; font-size: 24px; font-weight: 700; color: var(--soc); line-height: 1.25; }
+.track-name span { display: block; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.track-theme { margin: 6px 0 0; font-size: 17px; font-style: italic; color: var(--ink); }
+.track-meta { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--steel); }
+
+/* ---------- timeline ---------- */
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tl-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: start; }
+.tl-time { padding-top: 14px; font-weight: 600; color: var(--soc); font-variant-numeric: tabular-nums; }
+
+/* session block (Plenary, Special session, Debate …) */
+.blk {
+  background: #fff; border-radius: var(--radius); padding: 18px 22px 8px;
+  border-left: 5px solid var(--soc);
+  box-shadow: 0 1px 0 var(--mist-2), 0 12px 30px -24px rgba(20, 38, 37, .55);
+}
+.blk-label { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soc); }
+.blk-label .chip { letter-spacing: .02em; text-transform: none; margin-left: 6px; }
+.blk-title { margin: 4px 0 0; font-size: 19px; font-weight: 600; color: var(--teal-900); line-height: 1.3; }
+.blk-person { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+.talks { list-style: none; margin: 12px 0 0; padding: 0; }
+.talk { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--mist-2); }
+.talk .time { font-size: 14px; font-weight: 500; color: var(--steel); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.talk-title { margin: 0; line-height: 1.45; }
+.spk { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.talk .spk { color: var(--teal-700); font-weight: 500; }
+.talk.k-discussion .talk-title { color: var(--steel); font-style: italic; }
+
+/* single rows: breaks, ceremonies */
+.tl-item .it { padding: 12px 0; }
+.it-title { margin: 0; font-weight: 600; }
+.it-detail { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.tl-item.k-break .tl-time { color: var(--steel); font-weight: 500; }
+.tl-item.k-break .it { padding: 8px 0; }
+.tl-item.k-break .it-title { font-weight: 500; color: var(--steel); }
+.tl-item.k-event .it, .tl-item.k-talk .it {
+  padding: 12px 18px; border-radius: 12px; background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mist-3);
+}
+.tl-item.k-event .it { background: linear-gradient(90deg, rgba(233, 183, 148, .28), rgba(233, 183, 148, .06)); box-shadow: inset 3px 0 0 var(--copper); }
+.tl-item.k-event .it-title { color: var(--maroon); }
+
+/* rooms running in parallel (IOSSA satellite rooms) */
+.par-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.par { padding: 14px 18px; border-radius: 12px; background: #fff; border: 1.5px dashed color-mix(in srgb, var(--soc) 45%, #fff); }
+.room { display: inline-block; margin-bottom: 6px; padding: 1px 10px; border-radius: 999px; background: color-mix(in srgb, var(--soc) 12%, #fff); color: var(--soc); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
+.par-title { margin: 0; font-weight: 600; color: var(--teal-900); }
+.par-line { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+/* ================= responsive ================= */
+@media (max-width: 760px) {
+  .prog { padding: 28px 0 56px; }
+  .prog-bar { padding: 8px 0; }
+  .day-tabs { gap: 6px; }
+  .day-tab { padding: 8px 10px; border-radius: 10px; }
+  .day-date { font-size: 14.5px; }
+  .day-label { font-size: 11.5px; line-height: 1.3; }
+  .sec-title { margin-top: 26px; font-size: 20px; }
+  .ov { grid-template-columns: 1fr; gap: 2px; padding: 12px 16px; }
+  .ov .time { font-size: 14px; }
+  .soc-tabs { gap: 6px; padding: 8px var(--gutter); }
+  .soc-tab { flex: 1 1 0; padding: 7px 0; font-size: 14px; }
+  .track-name { font-size: 21px; }
+  .tl-row { grid-template-columns: 1fr; gap: 4px; }
+  .tl-time { padding-top: 6px; font-size: 14px; }
+  .blk { padding: 14px 16px 4px; }
+  .blk-title { font-size: 17.5px; }
+  .talk { grid-template-columns: 1fr; gap: 0; }
+  .talk .time { font-size: 13px; }
+  .tl-item.k-break .it { padding: 0 0 4px; }
+}

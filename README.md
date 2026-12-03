@@ -20,9 +20,14 @@ Situs statis murni: **HTML, CSS, JS saja**, tanpa build, tanpa framework.
 
 ```
 index.html
+programme.html      ← rundown (lihat bagian Halaman Programme)
 css/style.css
+css/programme.css
 js/config.js        ← kategori → kode tiket, teks kartu, info hotel
 js/main.js
+js/programme-data.js  ← DIHASILKAN skrip dari Excel panitia, jangan diedit tangan
+js/programme.js
+tools/excel_to_programme.py  ← Excel rundown → js/programme-data.js (tidak tayang)
 assets/img/
 _materi/            ← PDF draft, banner asli, pratinjau (tidak masuk git)
 ```
@@ -43,12 +48,29 @@ Buka `http://localhost:8080/?category=consultant`. Tambahkan `&preview=regular` 
 |---|---|
 | Framework preset | None |
 | Production branch | `main` (setiap push ke `main` langsung tayang) |
-| Build command | `mkdir -p dist && cp -R index.html css js assets dist/` |
+| Build command | `mkdir -p dist && cp -R index.html programme.html css js assets dist/` |
 | Build output directory | `dist` |
 
 Build command hanya menyalin berkas situs ke `dist`, supaya `README.md`, `.gitignore` dan berkas repo lain tidak ikut tayang.
 Kalau menambah berkas/folder baru di root yang harus tayang (misalnya `favicon.ico`), tambahkan juga ke build command.
 `dist/` tidak perlu dibuat di repo.
+
+## Halaman Programme (rundown)
+
+`/programme.html` menampilkan rundown umum: tab per hari (Rabu 11 s.d. Sabtu 14 Agustus), ringkasan hari dari sheet *General timeline*, lalu untuk Jumat dan Sabtu sesi ilmiah per society (IOSSA, IOTS, IOPIS, IOMBS). Link bisa langsung ke tab tertentu: `programme.html?day=fri&society=iots`.
+
+Isi diambil **apa adanya** dari Excel panitia (`_materi/Scientific-Workshop OCM 2027.xlsx`), kecuali:
+- Kolom internal tidak dibaca sama sekali: City, Transport Fee, Speaker Fee, Total Fee, RAB, catatan perencanaan di kolom G. Skrip hanya membaca kolom yang terdaftar di `TRACKS`/`GENERAL`.
+- Tanggal diambil dari nama hari saja. Sheet IOSSA/IOTS/IOPIS menulis "Friday 14th / Saturday 15th" (tidak cocok kalender 2027); yang dipakai Jumat 13 & Sabtu 14 sesuai General timeline dan IOMBS (sudah dikonfirmasikan ke klien).
+- Track yang belum punya nama pembicara (`SPEAKERS_TBA` di `js/programme.js`: IOSSA, IOTS) diberi keterangan "Speakers to be announced".
+
+Kalau panitia mengirim Excel revisi, buat ulang datanya (butuh `openpyxl`, misalnya di venv):
+
+```
+python3 tools/excel_to_programme.py "_materi/Scientific-Workshop OCM 2027.xlsx"
+```
+
+Skrip menulis ulang `js/programme-data.js` dan mencetak jumlah entri per track serta catatan baris yang dilewati. Periksa hasilnya di browser sebelum commit; kalau susunan kolom Excel berubah, sesuaikan `TRACKS` di skrip.
 
 ## Data tiket: dashboard vs config.js
 
