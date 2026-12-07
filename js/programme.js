@@ -1,9 +1,11 @@
 /*
  * OCM 2027 programme (rundown) page.
  *
- * Data: js/programme-data.js, GENERATED from the committee's Excel by
- * tools/excel_to_programme.py (shown as is, apart from internal columns such as
- * fees, which the script never reads). Re-run the script for a revised Excel.
+ * Data: the rundown the committee edits in the Migunesia dashboard (menu Rundown),
+ * read live from RUNDOWN_URL and converted to the shape below. When the API cannot
+ * be reached the page falls back to js/programme-data.js, the static copy
+ * GENERATED from the committee's Excel by tools/excel_to_programme.py (no longer
+ * the source of truth once the dashboard rundown is live).
  *
  * URL: programme.html?day=fri&society=iots (both optional; kept in the address
  * bar so a link opens the same tab).
@@ -11,12 +13,16 @@
 (function () {
   'use strict';
 
-  var P = window.OCM_PROGRAMME;
+  var EVENT_CODE = 'Ctq0tguRwzdc';
+  var RUNDOWN_URL = 'https://api.migunesia-ticket.com/api/v1/public/events/' + EVENT_CODE + '/rundown';
+  var FETCH_TIMEOUT_MS = 8000;
+  var STATIC = window.OCM_PROGRAMME;
 
-  // Tracks whose speaker names are not in the Excel yet: talks show "Speaker TBA"
+  var P;
+  // Tracks whose speaker names are not announced yet: talks show "Speaker TBA"
   // (IOTS lists only the speaker's field, e.g. "Ortho Trauma", shown after it).
+  // Set per track in the dashboard; this list is for the static fallback only.
   var SPEAKERS_TBA = ['iossa', 'iots'];
-
   var SOCIETIES = ['iossa', 'iots', 'iopis', 'iombs'];
 
   var daysEl = document.querySelector('[data-days]');
@@ -24,24 +30,126 @@
   var bar = document.querySelector('[data-bar]');
   var themeEl = document.querySelector('[data-theme]');
 
-  if (!P || !daysEl || !panel) return;
+  if (!daysEl || !panel) return;
 
   var params = new URLSearchParams(location.search);
-  var state = {
-    day: pick(params.get('day'), P.days.map(function (d) { return d.key; }), defaultDay()),
-    society: pick(params.get('society'), SOCIETIES, 'iossa'),
-  };
+  var state;
 
-  if (themeEl) themeEl.textContent = P.general.theme;
+  panel.innerHTML = '<p class="prog-note">Loading the programme…</p>';
+  loadRundown().then(start, function () { start(STATIC); });
 
-  renderDayTabs();
-  render();
+  function start(data) {
+    if (!data || !data.days || !data.days.length) {
+      if (data !== STATIC && STATIC) return start(STATIC);
+      panel.innerHTML = '<p class="prog-note">The programme will be announced.</p>';
+      return;
+    }
+    P = data;
+    SOCIETIES = P.tracks.map(function (t) { return t.key; });
+    if (P.speakersTba) SPEAKERS_TBA = P.speakersTba;
+    state = {
+      day: pick(params.get('day'), P.days.map(function (d) { return d.key; }), defaultDay()),
+      society: pick(params.get('society'), SOCIETIES, SOCIETIES[0]),
+    };
+
+    if (themeEl && P.general.theme) themeEl.textContent = P.general.theme;
+
+    renderDayTabs();
+    render();
+    syncBarHeight();
+  }
+
+  // ---------- live rundown (dashboard) ----------
+  function rundownUrl() {
+    // ?rundown=<url> for local testing only (localhost or a file next to the page)
+    var override = params.get('rundown');
+    if (override && /^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/|file:|[\w.-]+\.json$)/.test(override)) return override;
+    return RUNDOWN_URL;
+  }
+
+  function loadRundown() {
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, FETCH_TIMEOUT_MS);
+    return fetch(rundownUrl(), { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) {
+        clearTimeout(timer);
+        return fromApi(json);
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  // API rundown -> the shape of window.OCM_PROGRAMME used by the renderer below
+  function fromApi(api) {
+    var keys = {};
+    var used = {};
+    var days = (api.days || []).map(function (date) {
+      var key = dateParts(date).short.toLowerCase();
+      if (used[key]) key = date; // same weekday twice: use the date itself
+      used[key] = true;
+      keys[date] = key;
+      return { key: key, date: date };
+    });
+
+    var tracks = (api.tracks || []).map(function (t) {
+      return { key: t.code, name: t.name, full: t.full_name || '', theme: t.theme || '', location: t.location || '', days: {} };
+    });
+    var byCode = {};
+    tracks.forEach(function (t) { byCode[t.key] = t; });
+
+    var general = [];
+    (api.sessions || []).forEach(function (s) {
+      var day = keys[s.date];
+      if (!day) return;
+      if (!s.track || !byCode[s.track]) {
+        general.push({
+          day: day, time: s.time_label, title: s.title || s.label || '', participant: s.audience || '',
+          note: s.note || '', kind: s.kind, details: s.details || [], zoom: s.zoom_url || '',
+        });
+        return;
+      }
+      var list = byCode[s.track].days[day] || (byCode[s.track].days[day] = []);
+      if (s.type === 'block') {
+        list.push({
+          type: 'block', label: s.label || '', title: s.title || '', time: s.time_label, person: s.person || '',
+          note: s.note || '', zoom: s.zoom_url || '',
+          items: (s.items || []).map(function (i) {
+            return { time: i.time_label, title: i.title, speaker: i.speaker || '', kind: i.kind };
+          }),
+        });
+      } else if (s.type === 'parallel') {
+        list.push({ type: 'parallel', room: s.room || '', time: s.time_label, lines: [s.title || s.label || ''].concat(s.details || []), zoom: s.zoom_url || '' });
+      } else {
+        list.push({
+          type: 'item', time: s.time_label, title: s.title || s.label || '', speaker: s.person || '', kind: s.kind,
+          details: s.details || [], zoom: s.zoom_url || '',
+        });
+      }
+    });
+
+    return {
+      days: days,
+      general: { title: STATIC ? STATIC.general.title : '', theme: STATIC ? STATIC.general.theme : '', items: general },
+      tracks: tracks,
+      speakersTba: (api.tracks || []).filter(function (t) { return t.speakers_tba; }).map(function (t) { return t.code; }),
+    };
+  }
+
+  function zoomLink(url) {
+    if (!/^https:\/\//.test(url || '')) return '';
+    return '<p class="zoom"><a href="' + esc(url) + '" target="_blank" rel="noopener">Join via Zoom</a></p>';
+  }
 
   // the society tabs stick right under the sticky day bar
   function syncBarHeight() {
     if (bar) document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
   }
-  syncBarHeight();
   window.addEventListener('resize', syncBarHeight);
 
   // ---------- helpers ----------
@@ -76,6 +184,8 @@
   function dayLabel(day) {
     var sci = generalFor(day).filter(function (g) { return /scientific day/i.test(g.title); })[0];
     if (sci) return sci.title.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    var items = generalFor(day);
+    if (items.length && items.every(function (g) { return g.zoom || /webinar/i.test(g.title); })) return 'Webinar';
     return 'Workshops';
   }
 
@@ -166,6 +276,8 @@
           '<div><p class="ov-title">' + esc(g.title) + '</p>' +
           (g.participant || g.note ? '<p class="ov-meta">' + participantChip(g.participant) +
             (g.note ? '<span class="ov-note">' + esc(g.note) + '</span>' : '') + '</p>' : '') +
+          (g.details || []).map(function (d) { return '<p class="it-detail">' + esc(d) + '</p>'; }).join('') +
+          zoomLink(g.zoom) +
           '</div></li>';
       }).join('') + '</ol></section>';
   }
@@ -225,6 +337,7 @@
         '<p class="blk-label">' + esc(b.label) + (b.note ? ' <span class="chip">' + esc(b.note) + '</span>' : '') + '</p>' +
         (b.title ? '<h4 class="blk-title">' + esc(b.title) + '</h4>' : '') +
         (b.person ? '<p class="blk-person">' + esc(b.person) + '</p>' : '') +
+        zoomLink(b.zoom) +
         '<ol class="talks">' + b.items.map(function (t) {
           return '<li class="talk k-' + t.kind + '">' +
             '<span class="time">' + esc(t.time) + '</span>' +
@@ -240,6 +353,7 @@
       '<div class="it"><p class="it-title">' + esc(e.title) + '</p>' +
         (e.speaker ? '<p class="spk">' + esc(e.speaker) + '</p>' : '') +
         (e.details || []).map(function (d) { return '<p class="it-detail">' + esc(d) + '</p>'; }).join('') +
+        zoomLink(e.zoom) +
       '</div></li>';
   }
 
@@ -251,6 +365,7 @@
           '<span class="room">' + esc(p.room) + '</span>' +
           '<p class="par-title">' + esc(p.lines[0]) + '</p>' +
           p.lines.slice(1).map(function (l) { return '<p class="par-line">' + esc(l) + '</p>'; }).join('') +
+          zoomLink(p.zoom) +
           '</div>';
       }).join('') + '</div></li>';
   }
