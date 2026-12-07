@@ -89,12 +89,14 @@
   function fromApi(api) {
     var keys = {};
     var used = {};
-    var days = (api.days || []).map(function (date) {
+    // days: [{date, label}]; label = day label set in the dashboard (null = automatic)
+    var days = (api.days || []).map(function (d) {
+      var date = typeof d === 'string' ? d : d.date;
       var key = dateParts(date).short.toLowerCase();
       if (used[key]) key = date; // same weekday twice: use the date itself
       used[key] = true;
       keys[date] = key;
-      return { key: key, date: date };
+      return { key: key, date: date, label: (d && d.label) || '' };
     });
 
     var tracks = (api.tracks || []).map(function (t) {
@@ -181,7 +183,10 @@
     return P.general.items.filter(function (g) { return g.day === day; });
   }
 
+  // label set in the dashboard first, otherwise guessed from the day's general items
   function dayLabel(day) {
+    var set = P.days.filter(function (d) { return d.key === day; })[0];
+    if (set && set.label) return set.label;
     var sci = generalFor(day).filter(function (g) { return /scientific day/i.test(g.title); })[0];
     if (sci) return sci.title.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
     var items = generalFor(day);
