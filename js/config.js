@@ -39,8 +39,8 @@
     con_trauma4: { early: "crVbzwESg2D59GfBebZv9cU5dsH8sCRgXrNl7CdWtSXKcGPiE5AqEfAujbRWmMB1Uy0UnzFXIBf", regular: "mmGWyliSLiIqRiha2ix6RHFeEJVrHbFTm37BM20fkIsdGemGe6k8nQYJecS0WZUq45mGChiXLNb" },
     // Pain Bundling Package 01 (SS) = the former Pain Bundling tickets 219/220, renamed (7 Dec).
     con_pain:    { early: "qEAfAeAxvsUPin5txcyiixt0bEkHleaJ7atpE7K1dNr9izntjZEB1tajByjqwdBzvmJytRGIemT", regular: "a67icZ2TafFWkLt2FQ5Ynb4WqkT6nHkZnXMZ4sQC4CQykm2fuvqK8glDiWEU3cH9ghda8QjAAO8" },
-    // Pain Bundling Package 02 (SS): new tickets, codes still to be filled in ("" = Coming soon).
-    con_pain2:   { early: "", regular: "" },
+    // Pain Bundling Package 02 (SS): tickets 255/256 (7 Dec).
+    con_pain2:   { early: "p7dSuMeGmeVmkIEwPKaSUWJjE8X2QJbndQfe53OePxHvjQdbcmvVOIXkDr5LBafQBNrWZpRT8Th", regular: "cgJYT7BGE137LRqfdWC4Qeler4tj9MT9G2SfPGxWUkbqFpoC7BQOe9LF9rx15DY7jrvHqA8E8D8" },
     // One Lecture ticket for Sub-Specialist + Clinical Fellow (client, 24 Nov):
     // the former "Sub-Specialist" tickets, renamed in the dashboard.
     con_lec:     { early: "Axq4ueTZQTP1srt5vlfNNRDpdV4O0G1D14OVBQCx80tnVCRmIyK8hrdsXGdTxHt2j8Ur1FwpcBF", regular: "rVrkTVPFqliMffDfiRYs2jJeP3SC9FEKnYgjlkp2uCgb9GTgajsg7DIxKNxJaNi4z68Qowo5EXq" },
@@ -53,8 +53,8 @@
     go_trauma4:  { early: "hoXNXYCuLzEEwNbZdnwI16mlEcsWt8GDMgnjgRHJVFUukuK00NiQMJ2uesM1RpFyy5kbtKPb6Dq", regular: "HevoUlJ5gt0ApOI904OiimB8pIky3DtdouKbgH1l5qYlvdGkBSFp9PZFSzUK5cEkROrIrlQtqsg" },
     // Pain Bundling Package 01 (GO) = the former Pain Bundling GO tickets 247/248, renamed (7 Dec).
     go_pain:     { early: "OlrsllOQh3j9x0dJKFtGFSxHtI8Un798KdAH4tua3EhPJ93j7wHicVksNN7CTb5rgnO3qyf8VtF", regular: "q5lLzMsUAkH4PLam2QreKv9xpoU7Baa3iMRd75sHyoSlHixqWNkSRG6O2OeEq0sOdB22ChsBOgt" },
-    // Pain Bundling Package 02 (GO): new tickets, codes still to be filled in ("" = Coming soon).
-    go_pain2:    { early: "", regular: "" },
+    // Pain Bundling Package 02 (GO): tickets 257/258 (7 Dec).
+    go_pain2:    { early: "lkUxNo9KFHJ16k0psuW10RBQJSwXk9bWe4rMj4zZ44CMgLwILWG7BbnRFK9GHvwoPQl4b6bGmK9", regular: "xZ1DaKFgqOxnqvCPzLUYtax30xMFWlWPHmk9UyrYFEpfGoRN9iElRk10NixyEVXcIJnHVkQbvy6" },
     go_lec:      { early: "AI0V4KGi22wfWrAEIco9azuWQeFRl430QACVf1gOEPVp1qDgmoWYZZYcUFw77sjnRZF9lQdMbCG", regular: "KX2MWgaApAzYLtNTrW6qyx5r48LNPBzVWGDoOfmFN66AytQI2yngLaijCGnrk40PDe5n57u9ymL" },
 
     // ---- General Practitioner / Resident / Medical Student ----
