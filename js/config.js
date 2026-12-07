@@ -59,7 +59,7 @@
 
   // Card texts (same programme for every category that offers it).
   var P = {
-    spine:   { kind: "spine",  label: "SPINE",  title: "Bundling Package", includes: "Webinar + Live Surgery + Cadaveric Workshop certified by APSS + Scientific Lecture", dates: "11–14 Aug 2027", addon: "Optional add-on in the form: inside the OK Room during Live Surgery (limited seats)" },
+    spine:   { kind: "spine",  label: "SPINE",  title: "Bundling Package", includes: "Webinar + Live Surgery + Cadaveric Workshop certified by APSS + Scientific Lecture", dates: "11–14 Aug 2027" },
     icl:     { kind: "spine",  label: "SPINE",  title: "Interactive Course Lecture (ICL)", dates: "14 Aug 2027" },
     trauma1: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 01", includes: "Cadaveric Workshop + Dry Workshop + Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     trauma2: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 02", includes: "Cadaveric Workshop + Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
@@ -84,9 +84,8 @@
 
     // "Back" button: the committee website page that lists the categories, so
     // a participant who opened the wrong category can go back and pick again.
-    // TEMPORARY link (25 Nov 2026), the committee will send the final one.
     // Leave "" to hide the button (the bottom link then opens our own chooser).
-    BACK_URL: "https://claudiastefanus.wixstudio.com/website-10/blank-12",
+    BACK_URL: "https://www.ocm2027official.com/registration",
 
     // USD on the page = IDR price / today's rate from this source (same as the embed).
     FX_URL: "https://open.er-api.com/v6/latest/USD",
@@ -104,10 +103,10 @@
         items: [
           card(P.spine, T.con_spine),
           // card(P.icl, T.con_icl),  // on hold, see T.con_icl
-          card(P.trauma1, T.con_trauma1),
-          card(P.trauma2, T.con_trauma2),
-          card(P.trauma3, T.con_trauma3),
-          card(P.trauma4, T.con_trauma4),
+          card(P.trauma1, T.con_trauma1, { label: "", title: "Trauma Bundling Package 01 (SS)" }),
+          card(P.trauma2, T.con_trauma2, { label: "", title: "Trauma Bundling Package 02 (SS)" }),
+          card(P.trauma3, T.con_trauma3, { label: "", title: "Trauma Bundling Package 03 (SS)" }),
+          card(P.trauma4, T.con_trauma4, { label: "", title: "Trauma Bundling Package 04 (SS)" }),
           card(P.pain, T.con_pain),
           card(P.lecture, T.con_lec, { title: "Scientific Lecture – Orthopaedic Consultants" })
         ]
@@ -118,10 +117,10 @@
         sub: "Other Specialists",
         hotelNights: [5, 3],
         items: [
-          card(P.trauma1, T.go_trauma1),
-          card(P.trauma2, T.go_trauma2),
-          card(P.trauma3, T.go_trauma3),
-          card(P.trauma4, T.go_trauma4),
+          card(P.trauma1, T.go_trauma1, { label: "", title: "Trauma Bundling Package 01 (GO)" }),
+          card(P.trauma2, T.go_trauma2, { label: "", title: "Trauma Bundling Package 02 (GO)" }),
+          card(P.trauma3, T.go_trauma3, { label: "", title: "Trauma Bundling Package 03 (GO)" }),
+          card(P.trauma4, T.go_trauma4, { label: "", title: "Trauma Bundling Package 04 (GO)" }),
           card(P.pain, T.go_pain),
           card(P.lecture, T.go_lec, { title: "Scientific Lecture – General Orthopaedics" })
         ]
