@@ -51,7 +51,10 @@
     go_trauma2:  { early: "xSmxbl3ZbNXiq22Gzef7KlPDxJaTSF71JfBnXGqquhQWC1Ls4KtAiqb9OWH5AowBcN8dvdeEp2X", regular: "xPXg42581V94GFIMhK5NauxucODfXgJCzMSjc9TIicUy0FyeQmOncvYB5jy4kSz7rM7N0mztySD" },
     go_trauma3:  { early: "Tm2Uv8o0Mq1lBGs6RTjoYCJjVbubxMOSAwmn8gxOKM0mtVFK7aCdYQDF00Xab2qF61c88uOTHW7", regular: "O0xN7RxAT3LKDFkkQq9EwSSWQMr3KmxO0fkvvOqgilA35CHDm20246J1gJdPVdTiFDoeznE9oNW" },
     go_trauma4:  { early: "hoXNXYCuLzEEwNbZdnwI16mlEcsWt8GDMgnjgRHJVFUukuK00NiQMJ2uesM1RpFyy5kbtKPb6Dq", regular: "HevoUlJ5gt0ApOI904OiimB8pIky3DtdouKbgH1l5qYlvdGkBSFp9PZFSzUK5cEkROrIrlQtqsg" },
+    // Pain Bundling Package 01 (GO) = the former Pain Bundling GO tickets 247/248, renamed (7 Dec).
     go_pain:     { early: "OlrsllOQh3j9x0dJKFtGFSxHtI8Un798KdAH4tua3EhPJ93j7wHicVksNN7CTb5rgnO3qyf8VtF", regular: "q5lLzMsUAkH4PLam2QreKv9xpoU7Baa3iMRd75sHyoSlHixqWNkSRG6O2OeEq0sOdB22ChsBOgt" },
+    // Pain Bundling Package 02 (GO): new tickets, codes still to be filled in ("" = Coming soon).
+    go_pain2:    { early: "", regular: "" },
     go_lec:      { early: "AI0V4KGi22wfWrAEIco9azuWQeFRl430QACVf1gOEPVp1qDgmoWYZZYcUFw77sjnRZF9lQdMbCG", regular: "KX2MWgaApAzYLtNTrW6qyx5r48LNPBzVWGDoOfmFN66AytQI2yngLaijCGnrk40PDe5n57u9ymL" },
 
     // ---- General Practitioner / Resident / Medical Student ----
@@ -68,7 +71,6 @@
     trauma2: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 02", includes: "Cadaveric Workshop + Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     trauma3: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 03", includes: "Dry Workshop + Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     trauma4: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 04", includes: "Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
-    pain:    { kind: "pain",   label: "PAIN",   title: "Bundling Package", includes: "Cadaveric & USG Workshop + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     pain1:   { kind: "pain",   label: "",       title: "Pain Bundling Package 01", includes: "Cadaveric Workshop + Regenerative Medicine + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     pain2:   { kind: "pain",   label: "",       title: "Pain Bundling Package 02", includes: "USG Workshop + Regenerative Medicine + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     lecture: { kind: "lecture", label: "",      title: "Scientific Lecture", includes: "2-day scientific symposium at The Westin Surabaya", dates: "13–14 Aug 2027" }
@@ -127,7 +129,8 @@
           card(P.trauma2, T.go_trauma2, { label: "", title: "Trauma Bundling Package 02 (GO)" }),
           card(P.trauma3, T.go_trauma3, { label: "", title: "Trauma Bundling Package 03 (GO)" }),
           card(P.trauma4, T.go_trauma4, { label: "", title: "Trauma Bundling Package 04 (GO)" }),
-          card(P.pain, T.go_pain),
+          card(P.pain1, T.go_pain, { title: "Pain Bundling Package 01 (GO)" }),
+          card(P.pain2, T.go_pain2, { title: "Pain Bundling Package 02 (GO)" }),
           card(P.lecture, T.go_lec, { title: "Scientific Lecture – General Orthopaedics" })
         ]
       },
