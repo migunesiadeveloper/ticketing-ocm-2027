@@ -37,7 +37,10 @@
     con_trauma2: { early: "Z3hvdurt8xsjsmPDtTfGnpUAjzkezrSePFwo1by88AlcqmhbGhnaQzHeyKJp1m9e9MSuAXQWszj", regular: "WJjGirA96Krcp8CfhbvrXCAWtAUPaP49YY3KiUOwoYoNDxWvGvJ8Bo9TfF5cRUuT2vQNuAPYquP" },
     con_trauma3: { early: "zZAN5Zn5enubTgm10KjKuKaZ7mOvtG2OXkPwexFz3gvj6L3yZ88q68VuNSCW4JH4eG9Y5yuA1yC", regular: "T5qjDUWTXBln09XXwrugzc2kDj1UeozVCEuFs49b5C1kGYAuAbJSIdOP0FgZUo9EfOdmxdzVfm6" },
     con_trauma4: { early: "crVbzwESg2D59GfBebZv9cU5dsH8sCRgXrNl7CdWtSXKcGPiE5AqEfAujbRWmMB1Uy0UnzFXIBf", regular: "mmGWyliSLiIqRiha2ix6RHFeEJVrHbFTm37BM20fkIsdGemGe6k8nQYJecS0WZUq45mGChiXLNb" },
+    // Pain Bundling Package 01 (SS) = the former Pain Bundling tickets 219/220, renamed (7 Dec).
     con_pain:    { early: "qEAfAeAxvsUPin5txcyiixt0bEkHleaJ7atpE7K1dNr9izntjZEB1tajByjqwdBzvmJytRGIemT", regular: "a67icZ2TafFWkLt2FQ5Ynb4WqkT6nHkZnXMZ4sQC4CQykm2fuvqK8glDiWEU3cH9ghda8QjAAO8" },
+    // Pain Bundling Package 02 (SS): new tickets, codes still to be filled in ("" = Coming soon).
+    con_pain2:   { early: "", regular: "" },
     // One Lecture ticket for Sub-Specialist + Clinical Fellow (client, 24 Nov):
     // the former "Sub-Specialist" tickets, renamed in the dashboard.
     con_lec:     { early: "Axq4ueTZQTP1srt5vlfNNRDpdV4O0G1D14OVBQCx80tnVCRmIyK8hrdsXGdTxHt2j8Ur1FwpcBF", regular: "rVrkTVPFqliMffDfiRYs2jJeP3SC9FEKnYgjlkp2uCgb9GTgajsg7DIxKNxJaNi4z68Qowo5EXq" },
@@ -66,6 +69,8 @@
     trauma3: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 03", includes: "Dry Workshop + Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     trauma4: { kind: "trauma", label: "TRAUMA", title: "Bundling Package 04", includes: "Webinar + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     pain:    { kind: "pain",   label: "PAIN",   title: "Bundling Package", includes: "Cadaveric & USG Workshop + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
+    pain1:   { kind: "pain",   label: "",       title: "Pain Bundling Package 01", includes: "Cadaveric Workshop + Regenerative Medicine + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
+    pain2:   { kind: "pain",   label: "",       title: "Pain Bundling Package 02", includes: "USG Workshop + Regenerative Medicine + Scientific Lecture", dates: "11, 13–14 Aug 2027" },
     lecture: { kind: "lecture", label: "",      title: "Scientific Lecture", includes: "2-day scientific symposium at The Westin Surabaya", dates: "13–14 Aug 2027" }
   };
 
@@ -107,7 +112,8 @@
           card(P.trauma2, T.con_trauma2, { label: "", title: "Trauma Bundling Package 02 (SS)" }),
           card(P.trauma3, T.con_trauma3, { label: "", title: "Trauma Bundling Package 03 (SS)" }),
           card(P.trauma4, T.con_trauma4, { label: "", title: "Trauma Bundling Package 04 (SS)" }),
-          card(P.pain, T.con_pain),
+          card(P.pain1, T.con_pain, { title: "Pain Bundling Package 01 (SS)" }),
+          card(P.pain2, T.con_pain2, { title: "Pain Bundling Package 02 (SS)" }),
           card(P.lecture, T.con_lec, { title: "Scientific Lecture – Orthopaedic Consultants" })
         ]
       },
